@@ -1,0 +1,9 @@
+{
+  "name": "quan-ly-mam-tiec",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test"
+  }
+}

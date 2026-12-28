@@ -1,3 +1,12 @@
+function addDragHandle(element) {
+  const handle = document.createElement("span");
+  handle.className = "map-drag-handle";
+  handle.setAttribute("aria-hidden", "true");
+  handle.textContent = "⠿";
+  handle.title = "Kéo để di chuyển";
+  element.appendChild(handle);
+}
+
 export function createMapView(deps) {
   const {
     getProfile,
@@ -67,6 +76,8 @@ export function createMapView(deps) {
     const cell = window.innerWidth <= 700 ? 50 : 60;
     map.style.width = `${profile.gridCols * cell}px`;
     map.style.height = `${profile.gridRows * cell}px`;
+    map.dataset.mode = editMap ? (selectionMode || "select") : "view";
+    map.classList.toggle("drawing", selectionMode === "zone" || selectionMode === "door");
     map.onclick = null;
     map.onpointerdown = null;
     map.onpointermove = null;
@@ -78,6 +89,7 @@ export function createMapView(deps) {
       element.dataset.mapItemType = "zone";
       element.dataset.mapItemId = zone.id;
       element.textContent = zone.name;
+      if (editMap) addDragHandle(element);
       element.style.left = `${zone.col * cell}px`;
       element.style.top = `${zone.row * cell}px`;
       element.style.width = `${(zone.col_span || zone.colSpan) * cell}px`;
@@ -103,6 +115,7 @@ export function createMapView(deps) {
       element.style.top = `${horizontal ? Math.max(0, door.row * cell - line / 2) : door.row * cell}px`;
       element.style.width = `${horizontal ? span * cell : line}px`;
       element.style.height = `${horizontal ? line : span * cell}px`;
+      if (editMap) addDragHandle(element);
       const label = document.createElement("span");
       label.className = "door-label";
       label.textContent = door.name;
@@ -123,6 +136,7 @@ export function createMapView(deps) {
       element.dataset.mapItemType = "table";
       element.dataset.mapItemId = table.id;
       element.setAttribute("aria-label", `Bàn ${table.number}`);
+      if (editMap) addDragHandle(element);
       element.classList.toggle("selected", editMap && selectedMapItem?.type === "table" && selectedMapItem.id === table.id);
       element.style.left = `${table.col * cell}px`;
       element.style.top = `${table.row * cell}px`;

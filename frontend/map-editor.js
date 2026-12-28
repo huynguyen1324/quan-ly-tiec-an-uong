@@ -163,7 +163,12 @@ export function createMapEditor(deps) {
         const type = element.dataset.mapItemType;
         const item = getMapItem(type, element.dataset.mapItemId);
         if (!item) return;
-        event.preventDefault();
+        if (event.pointerType === "touch") {
+          if (!event.target.closest(".map-drag-handle")) return;
+          event.preventDefault();
+        } else {
+          event.preventDefault();
+        }
         setSelectedMapItem({ type, id:item.id });
         updateSelectedMapItemActions();
         document.querySelectorAll(".map-object.selected").forEach((selected) => selected.classList.remove("selected"));
@@ -282,8 +287,9 @@ export function createMapEditor(deps) {
       preview.style.height = `${horizontal ? line : shape.rowSpan * cell}px`;
     };
     map.onpointerdown = (event) => {
-      if (event.target !== map) return;
+      if (event.target !== map || (event.pointerType === "touch" && map.dataset.mode !== mode)) return;
       start = pointAt(event);
+      if (event.pointerType === "touch") event.preventDefault();
       map.setPointerCapture(event.pointerId);
     };
     map.onpointermove = (event) => {

@@ -166,6 +166,7 @@ function renderProfile() {
         </div>
       </div><p class="grid-size">${profile.gridCols} cột × ${profile.gridRows} hàng</p>
       <p class="map-help">${mapHelp(selectionMode)}</p>` : ""}
+      ${editMap ? `<p class="map-gesture-hint">Vuốt nền để cuộn · kéo nút ⠿ trên đối tượng để di chuyển</p>` : `<p class="map-gesture-hint">Vuốt trong map để xem các bàn ở ngoài khung</p>`}
       <div class="map-scroll"><div class="map" id="map"></div></div>
     </section>`;
 
